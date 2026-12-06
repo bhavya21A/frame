@@ -11,6 +11,7 @@ import Contact from './components/Contact.jsx';
 import { ProcessSection, NotesSection } from './components/ProcessAndNotes.jsx';
 import ProductionCredits from './components/ProductionCredits.jsx';
 import FramePreloader from './components/FramePreloader.jsx';
+import FrameCursor from './components/FrameCursor.jsx';
 import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -95,6 +96,7 @@ export default function App() {
   return (
     <>
       <FramePreloader />
+      <FrameCursor />
       <OpeningSequence />
       <div className="site-shell">
       <Header />
