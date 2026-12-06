@@ -25,7 +25,7 @@ export default function BehindTheFrame({ stills }) {
 
   return (
     <section className="bts-section section-pad">
-      <div className="section-topline reveal"><span className="eyebrow">04 / BEHIND THE FRAME</span><span className="mono">THE CONTACT SHEET</span></div>
+      <div className="section-topline reveal"><span className="eyebrow">05 / BEHIND THE FRAME</span><span className="mono">THE CONTACT SHEET</span></div>
       <div className="bts-heading reveal"><h2 className="section-title">The in-between<br /><em>is everything.</em></h2><div className="rail-controls"><button onClick={() => goTo(active - 1)} aria-label="Previous film frame"><ArrowLeft /></button><button onClick={() => goTo(active + 1)} aria-label="Next film frame"><ArrowRight /></button></div></div>
       <div className="still-rail film-rail film-carousel" ref={rail} tabIndex="0" aria-label="Behind the scenes film carousel" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onFocus={() => { paused.current = true; }} onBlur={() => { paused.current = false; }}>
         {stills.map((still, index) => (
