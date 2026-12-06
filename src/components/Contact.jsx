@@ -3,7 +3,7 @@ import { ArrowUpRight, Instagram, MoveUpRight } from 'lucide-react';
 export default function Contact() {
   return (
     <footer className="contact-section" id="contact">
-      <div className="contact-topline section-pad"><span className="eyebrow">07 / YOUR TURN</span><span className="mono">HAVE A STORY IN MIND?</span></div>
+      <div className="contact-topline section-pad"><span className="eyebrow">08 / YOUR TURN</span><span className="mono">HAVE A STORY IN MIND?</span></div>
       <div className="contact-main section-pad">
         <p className="contact-kicker">GOOD THINGS START WITH A CONVERSATION.</p>
         <a className="contact-title" href="mailto:hello@frame.studio">Let's make<br /><em>something</em><br />matter<span className="contact-period">.</span><ArrowUpRight className="contact-arrow" /></a>
