@@ -1,4 +1,5 @@
 import { ArrowUpRight, Instagram, MoveUpRight } from 'lucide-react';
+import FrameLogo from './FrameLogo.jsx';
 
 export default function Contact() {
   return (
@@ -13,7 +14,7 @@ export default function Contact() {
           <p className="contact-note">We’re always interested in good people<br />and thoughtful projects.</p>
         </div>
       </div>
-      <div className="footer-base section-pad"><a className="footer-logo" href="#top">FRAME<span>.</span></a><span className="mono">INDEPENDENT FILM STUDIO · INDIA</span><span className="mono">© {new Date().getFullYear()} FRAME STUDIO</span><a className="back-top mono" href="#top">BACK TO TOP ↑</a></div>
+      <div className="footer-base section-pad"><FrameLogo className="footer-logo" subtitle="" /><span className="mono">INDEPENDENT FILM STUDIO · INDIA</span><span className="mono">© {new Date().getFullYear()} FRAME STUDIO</span><a className="back-top mono" href="#top">BACK TO TOP ↑</a></div>
     </footer>
   );
 }
