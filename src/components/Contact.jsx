@@ -1,3 +1,4 @@
+import React from 'react';
 import { ArrowUpRight, Instagram, MoveUpRight } from 'lucide-react';
 import FrameLogo from './FrameLogo.jsx';
 
