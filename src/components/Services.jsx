@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowDownRight, Plus } from 'lucide-react';
 
 export default function Services({ services }) {
