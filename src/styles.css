@@ -824,3 +824,6 @@ body.is-preloading { overflow:hidden; }
   .leader-kicker { margin-bottom:18px; }
 }
 @media(prefers-reduced-motion:reduce) { .leader-grain { animation:none; } }
+
+/* Optical centering for every film-leader numeral */
+.leader-number { top:50%; left:50%; translate:-50% -66%; text-align:center; }
