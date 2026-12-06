@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Disc3 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/Header.jsx';
@@ -119,7 +119,7 @@ export default function App() {
       onComplete: () => {
         setWelcomeOpen(false);
         document.body.style.overflow = '';
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
       }
     });
   };
