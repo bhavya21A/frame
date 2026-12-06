@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import FrameLogo from './FrameLogo.jsx';
 
