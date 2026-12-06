@@ -9,6 +9,7 @@ import Services from './components/Services.jsx';
 import BehindTheFrame from './components/BehindTheFrame.jsx';
 import Contact from './components/Contact.jsx';
 import { ProcessSection, NotesSection } from './components/ProcessAndNotes.jsx';
+import ProductionCredits from './components/ProductionCredits.jsx';
 import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -103,6 +104,7 @@ export default function App() {
         <ProcessSection />
         <BehindTheFrame stills={stills} />
         <NotesSection />
+        <ProductionCredits />
       </main>
       <Contact />
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
