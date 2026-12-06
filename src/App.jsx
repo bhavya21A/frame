@@ -12,6 +12,30 @@ import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function WelcomeScreen({ onEnter }) {
+  return (
+    <div className="opening-sequence welcome-screen" role="dialog" aria-modal="true" aria-label="Welcome to FRAME">
+      <div className="opening-grain" />
+      <div className="opening-topline"><span>FRAME PICTURES</span><span>AN INDEPENDENT CREATIVE STUDIO</span><span>VOL. 001 / INDIA</span></div>
+      <div className="reel-stage">
+        <div className="reel-orbit orbit-one" /><div className="reel-orbit orbit-two" />
+        <div className="reel-disc"><div className="reel-holes">{Array.from({length:8},(_,i)=><i key={i} />)}</div>
+          <div className="reel-inner"><span className="reel-wordmark">F<span>.</span></span><span className="reel-caption">A FRAME OF MIND</span></div>
+          <div className="reel-hub">✳</div>
+        </div>
+        <span className="reel-crosshair crosshair-a">＋</span><span className="reel-crosshair crosshair-b">✳</span>
+      </div>
+      <div className="opening-copy">
+        <span className="mono">YOU ARE ENTERING FRAME PICTURES</span>
+        <h1>Stories begin<br />with <em>imagination.</em></h1>
+        <button className="opening-enter" onClick={onEnter}>ENTER THE FRAME <ArrowDown size={16} /></button>
+      </div>
+      <div className="opening-skip">AN EXPERIENCE IN MOTION <span>↗</span></div>
+      <div className="opening-footer"><span>CREATIVITY IN EVERY FRAME</span><span>EST. 2021 — INDIA</span></div>
+    </div>
+  );
+}
+
 function OpeningSequence() {
   return (
     <section className="opening-sequence film-intro" aria-label="FRAME studio introduction">
@@ -76,25 +100,64 @@ function ManifestoStrip() {
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
+
+  useEffect(() => {
+    document.body.style.overflow = welcomeOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [welcomeOpen]);
+
+  const enterExperience = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setWelcomeOpen(false);
+      return;
+    }
+    gsap.to('.welcome-screen', {
+      yPercent: -105,
+      duration: 1.35,
+      ease: 'power4.inOut',
+      onComplete: () => {
+        setWelcomeOpen(false);
+        document.body.style.overflow = '';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    });
+  };
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.from('.hero-content h1', { y: 70, opacity: 0, duration: 1.25, ease: 'power4.out', delay: 0.2 });
       gsap.from('.hero-overline, .hero-bottom, .hero-side-note', { opacity: 0, y: 18, duration: 0.8, stagger: 0.14, delay: 0.65, ease: 'power2.out' });
-      gsap.utils.toArray('.reveal').forEach((element) => {
+      gsap.utils.toArray('.reveal:not(.project-card)').forEach((element) => {
         gsap.fromTo(element, { y: 34, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 88%', once: true }
         });
       });
       gsap.to('.hero-image img', { yPercent: 13, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.project-card', { y: 90, opacity: 0, clipPath: 'inset(12% 0 12% 0)' }, {
+        y: 0, opacity: 1, clipPath: 'inset(0% 0 0% 0)', duration: 1.15, stagger: .2, ease: 'power4.out',
+        scrollTrigger: { trigger: '.project-grid', start: 'top 78%', once: true }
+      });
+      gsap.utils.toArray('.project-image-wrap img').forEach((image) => {
+        gsap.fromTo(image, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: image, start: 'top 95%', end: 'bottom 5%', scrub: true } });
+      });
+      gsap.from('.studio-symbol', { rotate: -22, scale: .65, opacity: 0, duration: 1.1, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.studio-grid', start: 'top 78%', once: true } });
+      gsap.from('.service-item', { x: 55, opacity: 0, duration: .8, stagger: .13, ease: 'power3.out', scrollTrigger: { trigger: '.service-list', start: 'top 82%', once: true } });
+      gsap.from('.contact-title', { y: 90, opacity: 0, rotate: 2, duration: 1.15, ease: 'power4.out', scrollTrigger: { trigger: '.contact-main', start: 'top 75%', once: true } });
+      gsap.to('.film-intro-video', { yPercent: 18, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.film-intro', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.utils.toArray('.section-topline').forEach((line) => {
+        gsap.fromTo(line, { opacity: .25, x: -24 }, { opacity: 1, x: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: line, start: 'top 92%', once: true } });
+      });
     });
     return () => ctx.revert();
   }, []);
 
   return (
-    <>      <OpeningSequence />
+    <>
+      {welcomeOpen && <WelcomeScreen onEnter={enterExperience} />}
+      <OpeningSequence />
       <div className="site-shell">
       <Header />
       <main>
