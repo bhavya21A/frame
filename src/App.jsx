@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Disc3, Sparkles } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/Header.jsx';
@@ -12,11 +12,32 @@ import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function OpeningSequence({ onEnter }) {
+  return (
+    <div className="opening-sequence" role="dialog" aria-modal="true" aria-label="Welcome to FRAME">
+      <div className="opening-grain" />
+      <div className="opening-topline"><span>FRAME PICTURES</span><span>AN INDEPENDENT FILM STUDIO</span></div>
+      <div className="reel-stage">
+        <div className="reel-orbit orbit-one" /><div className="reel-orbit orbit-two" />
+        <div className="reel-disc">
+          <div className="reel-holes">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
+          <div className="reel-inner"><span className="reel-wordmark">F<span>.</span></span><span className="reel-caption">A STORY IN EVERY FRAME</span></div>
+          <div className="reel-hub"><Disc3 size={22} /></div>
+        </div>
+        <span className="reel-crosshair crosshair-a">+</span><span className="reel-crosshair crosshair-b">+</span>
+      </div>
+      <div className="opening-copy"><p className="mono">THE PROJECTOR IS WARMING UP</p><h1>Every frame<br /><em>has a feeling.</em></h1><button onClick={onEnter} className="opening-enter">ENTER THE PICTURE <ArrowUpRight size={17} /></button></div>
+      <div className="opening-footer"><span>35MM · 24 FPS</span><span>EST. 2021 — INDIA</span><span>01 / 01</span></div>
+      <button className="opening-skip" onClick={onEnter}>SKIP INTRO <span>↗</span></button>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-image"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=2200&q=92" alt="Cinematic film set with a camera facing a dramatic landscape" /></div>
-      <div className="hero-shade" />
+      <div className="hero-shade" /><div className="hero-frame-mark mono">REC <i /> 00:01:24:08</div><div className="hero-floating-note">A GOOD STORY<br /><em>STAYS IN THE LIGHT.</em></div>
       <div className="hero-content">
         <div className="hero-overline"><span className="eyebrow">INDEPENDENT FILM STUDIO</span><span className="mono">EST. 2021 — INDIA</span></div>
         <h1>Stories don't<br />just happen.<br /><em>They're made.</em></h1>
@@ -52,7 +73,7 @@ function ManifestoStrip() {
 }
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);\n  const [introVisible, setIntroVisible] = useState(true);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setIntroVisible(false), 5200);\n    return () => window.clearTimeout(timer);\n  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
