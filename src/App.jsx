@@ -77,11 +77,6 @@ export default function App() {
   const [introVisible, setIntroVisible] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroVisible(false), 5200);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.from('.hero-content h1', { y: 70, opacity: 0, duration: 1.25, ease: 'power4.out', delay: 0.2 });
@@ -99,6 +94,8 @@ export default function App() {
 
   return (
     <>
+      {introVisible && <OpeningSequence onEnter={() => setIntroVisible(false)} />}
+      <div className={introVisible ? 'site-shell site-shell-waiting' : 'site-shell'}>
       <Header />
       <main>
         <Hero />
@@ -110,6 +107,7 @@ export default function App() {
       </main>
       <Contact />
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      </div>
     </>
   );
 }
