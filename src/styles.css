@@ -721,3 +721,53 @@ img { display: block; width: 100%; }
 @media(max-width:760px) { .still-card { flex-basis:82vw; } .still-image { height:58vw; min-height:250px; } .credits-title { align-items:flex-start; flex-direction:column; } .credits-title p { margin:0; } .credit-row { grid-template-columns:1fr 1.4fr 20px; gap:10px; padding:17px 2px; } }
 @media(max-width:520px) { .bts-section { padding-top:90px; padding-bottom:90px; } .still-card { flex-basis:88vw; } .still-image { height:66vw; min-height:230px; } .credits-section { padding-top:80px; padding-bottom:60px; } .credit-row { grid-template-columns:1fr auto; } .credit-mark { display:none; } .credits-colophon { align-items:flex-start; flex-direction:column; } .credits-colophon .mono { text-align:left; } }
 @media(prefers-reduced-motion:reduce) { .still-card,.still-image img,.still-hover-mark,.credit-row,.credits-marquee span { transition:none; animation:none; } }
+
+
+/* Color correction: keep the Behind the Frame section in FRAME's dark visual system */
+.bts-section {
+  background: #281b1e !important;
+  color: #f1e8d9 !important;
+}
+.bts-section .section-topline {
+  border-color: rgba(217,191,160,.24) !important;
+}
+.bts-section .section-topline .eyebrow,
+.bts-section .bts-kicker {
+  color: #d9bfa0 !important;
+}
+.bts-section .section-topline .mono,
+.bts-section .rail-hint {
+  color: #a99a8e !important;
+}
+.bts-section .bts-heading .section-title,
+.bts-section .bts-heading .section-title em {
+  color: #f1e8d9 !important;
+}
+.bts-section .bts-heading .section-title em {
+  color: #c66b62 !important;
+}
+.bts-section .rail-controls button {
+  border-color: rgba(217,191,160,.48) !important;
+  color: #f1e8d9 !important;
+  background: transparent !important;
+}
+.bts-section .rail-controls button:hover {
+  background: #8d3442 !important;
+  border-color: #8d3442 !important;
+}
+.bts-section .still-card figcaption {
+  color: #e8d9c9 !important;
+}
+.bts-section .still-card figcaption .still-caption-index,
+.bts-section .still-card figcaption span:first-child {
+  color: #d9bfa0 !important;
+}
+.bts-section .carousel-progress button::before {
+  background: rgba(241,232,217,.24) !important;
+}
+.bts-section .carousel-progress button span {
+  background: #c66b62 !important;
+}
+.bts-section .rail-hint span {
+  color: #c66b62 !important;
+}
