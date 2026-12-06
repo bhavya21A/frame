@@ -2,16 +2,16 @@ import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, MoveRight } from 'lucide-react';
 
 const stages = [
-  { number: '01', title: 'The spark', label: 'DISCOVERY & DIRECTION', time: 'BEFORE THE FIRST FRAME', copy: 'Every production begins with a question worth exploring. We listen, challenge the obvious, and find the emotional centre of the story before deciding how it should look.', output: 'A clear point of view', note: 'Find the why before the how.' },
-  { number: '02', title: 'The blueprint', label: 'CONCEPT & PRE-PRODUCTION', time: 'MAKING THE INVISIBLE VISIBLE', copy: 'Ideas become tangible through treatments, references, storyboards, locations, schedules and the right crew. The details create room for better surprises on set.', output: 'A world ready to build', note: 'Good preparation makes space for instinct.' },
-  { number: '03', title: 'The making', label: 'PRODUCTION', time: 'WHERE PLANS MEET POSSIBILITY', copy: 'A collaborative set, a considered frame, and a team paying attention. We make decisions in the moment while protecting the feeling that brought the project to life.', output: 'The footage, the feeling, the moment', note: 'Stay curious when the camera rolls.' },
-  { number: '04', title: 'The final cut', label: 'POST-PRODUCTION & DELIVERY', time: 'EVERY DETAIL FINDS ITS PLACE', copy: 'The story takes its final shape in the edit. Picture, sound, colour and rhythm come together until every frame feels intentional and the whole thing feels inevitable.', output: 'A finished story, ready to travel', note: 'The last 10% is still the story.' }
+  { number: '01', title: 'The spark', label: 'DISCOVERY & DIRECTION', time: 'BEFORE THE FIRST FRAME', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85', copy: 'Every production begins with a question worth exploring. We listen, challenge the obvious, and find the emotional centre of the story before deciding how it should look.', output: 'A clear point of view', note: 'Find the why before the how.' },
+  { number: '02', title: 'The blueprint', label: 'CONCEPT & PRE-PRODUCTION', time: 'MAKING THE INVISIBLE VISIBLE', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85', copy: 'Ideas become tangible through treatments, references, storyboards, locations, schedules and the right crew. The details create room for better surprises on set.', output: 'A world ready to build', note: 'Good preparation makes space for instinct.' },
+  { number: '03', title: 'The making', label: 'PRODUCTION', time: 'WHERE PLANS MEET POSSIBILITY', image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85', copy: 'A collaborative set, a considered frame, and a team paying attention. We make decisions in the moment while protecting the feeling that brought the project to life.', output: 'The footage, the feeling, the moment', note: 'Stay curious when the camera rolls.' },
+  { number: '04', title: 'The final cut', label: 'POST-PRODUCTION & DELIVERY', time: 'EVERY DETAIL FINDS ITS PLACE', image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85', copy: 'The story takes its final shape in the edit. Picture, sound, colour and rhythm come together until every frame feels intentional and the whole thing feels inevitable.', output: 'A finished story, ready to travel', note: 'The last 10% is still the story.' }
 ];
 
 const notes = [
-  { number: '01', category: 'ON STORY', title: 'A good image is not always a good story.', excerpt: 'A frame can be beautiful and still say nothing. Start with what the audience should feel.', image: 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=90', alt: 'Cinema seats facing a large screen', tag: 'POINT OF VIEW' },
-  { number: '02', category: 'ON PROCESS', title: 'Leave a little room for the unexpected.', excerpt: 'The plan gives a production direction. Curiosity gives it a pulse.', image: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=90', alt: 'Camera equipment prepared for a shoot', tag: 'IN THE MAKING' },
-  { number: '03', category: 'ON PLACE', title: 'Sometimes the location writes the scene.', excerpt: 'Light, texture, weather and silence can tell you what a script cannot.', image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=90', alt: 'Golden early morning light over a landscape', tag: 'FIELD NOTES' }
+  { number: '01', category: 'ON STORY', title: 'A good image is not always a good story.', excerpt: 'A frame can be beautiful and still say nothing. Start with what the audience should feel.', image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85', alt: 'Cinema seats facing a large screen', tag: 'POINT OF VIEW' },
+  { number: '02', category: 'ON PROCESS', title: 'Leave a little room for the unexpected.', excerpt: 'The plan gives a production direction. Curiosity gives it a pulse.', image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85', alt: 'Camera equipment prepared for a shoot', tag: 'IN THE MAKING' },
+  { number: '03', category: 'ON PLACE', title: 'Sometimes the location writes the scene.', excerpt: 'Light, texture, weather and silence can tell you what a script cannot.', image: 'https://images.unsplash.com/photo-1500534314209-a25ddl2bd429?auto=format&fit=crop&w=1200&q=85', alt: 'Golden early morning light over a landscape', tag: 'FIELD NOTES' }
 ];
 
 export function ProcessSection() {
@@ -33,7 +33,7 @@ export function ProcessSection() {
           ))}
           <div className="process-progress"><span style={{ transform: 'scaleX(' + ((active + 1) / stages.length) + ')' }} /></div>
         </div>
-        <article className="process-detail reveal" id="process-detail" role="tabpanel">
+        <article className="process-detail reveal" id="process-detail" role="tabpanel" style={{ "--process-image": `url("${stage.image}")` }}>
           <div className="process-detail-top"><span className="mono">{stage.label}</span><span className="mono">{stage.time}</span></div>
           <div className="process-detail-body" key={stage.number}>
             <span className="process-detail-number">{stage.number}</span>
