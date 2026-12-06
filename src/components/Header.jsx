@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import FrameLogo from './FrameLogo.jsx';
 
 const links = [
   ['Work', '#work'],
@@ -18,10 +19,7 @@ export default function Header() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="FRAME home" onClick={close}>
-          FRAME<span className="wordmark-dot">.</span>
-          <span className="wordmark-sub">INDEPENDENT FILM STUDIO</span>
-        </a>
+        <FrameLogo className="wordmark" onClick={close} />
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
         </nav>
