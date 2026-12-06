@@ -14,10 +14,10 @@ export default function ProjectGallery({ projects, onSelect }) {
       <div className="project-grid">
         {projects.map((project, index) => (
           <button className={`project-card project-card-${index + 1} reveal`} key={project.id} onClick={() => onSelect(project)}>
-            <div className="project-image-wrap">
+            <div className="project-image-wrap film-frame"><span className="film-edge film-edge-top">FRAME STUDIO · 35MM · 24 FPS</span><span className="film-edge film-edge-bottom">KODAK VISION3 <b>●</b> {project.number} / 03</span>
               <img src={project.image} alt={project.imageAlt} loading="lazy" />
               <span className="project-open"><Plus size={20} /></span>
-              <span className="project-index">{project.number} / 03</span>
+              <span className="project-index">{project.number} / 03</span><span className="film-timecode">00:0{index + 1}:24:08</span>
             </div>
             <div className="project-meta">
               <div><span className="eyebrow">{project.category} · {project.year}</span><h3>{project.title}</h3></div>
