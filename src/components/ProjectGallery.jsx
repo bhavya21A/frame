@@ -1,3 +1,4 @@
+import React from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 
 export default function ProjectGallery({ projects, onSelect }) {
