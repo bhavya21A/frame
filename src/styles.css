@@ -827,3 +827,144 @@ body.is-preloading { overflow:hidden; }
 
 /* Optical centering for every film-leader numeral */
 .leader-number { top:50%; left:50%; translate:-50% -66%; text-align:center; }
+
+
+/* ── FRAME identity system: a moving mark, not just a word typed in a header ── */
+.frame-identity {
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:var(--paper);
+  text-decoration:none;
+  flex-shrink:0;
+}
+.frame-identity-type { display:flex; flex-direction:column; gap:6px; }
+.frame-identity-name {
+  display:block;
+  font:700 25px/.82 var(--sans);
+  letter-spacing:-.095em;
+  color:var(--paper);
+  transition:letter-spacing .45s cubic-bezier(.2,.7,.2,1), transform .45s;
+}
+.frame-identity-name > span { color:var(--rose); }
+.frame-identity-sub {
+  display:block;
+  color:rgba(241,232,217,.62);
+  font:7px/1 var(--mono);
+  letter-spacing:.14em;
+  white-space:nowrap;
+}
+.frame-mark {
+  display:block;
+  width:37px;
+  height:37px;
+  overflow:visible;
+  flex:none;
+}
+.frame-mark-corners {
+  stroke:var(--champagne);
+  stroke-width:1.45;
+  stroke-dasharray:92;
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .65s cubic-bezier(.2,.7,.2,1),opacity .35s;
+}
+.frame-mark-core {
+  stroke:var(--paper);
+  stroke-width:2.7;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  transform-origin:24px 24px;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),stroke .35s;
+}
+.frame-mark-eye {
+  fill:var(--rose);
+  transform-origin:34.5px 34.5px;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),fill .35s;
+}
+.frame-identity:hover .frame-mark-corners { stroke-dashoffset:92; opacity:.5; }
+.frame-identity:hover .frame-mark-core { transform:rotate(-90deg) scale(.88); stroke:var(--champagne); }
+.frame-identity:hover .frame-mark-eye { transform:scale(1.5); fill:var(--champagne); }
+.frame-identity:hover .frame-identity-name { letter-spacing:-.045em; transform:translateX(2px); }
+.wordmark { gap:10px; }
+.wordmark .frame-mark { width:38px; height:38px; }
+.wordmark .frame-identity-name { font-size:24px; }
+.wordmark .frame-identity-sub { margin-top:1px; }
+.credits-wordmark { gap:14px; }
+.credits-wordmark .frame-mark { width:48px; height:48px; }
+.credits-wordmark .frame-identity-name { font-size:clamp(38px,5vw,62px); }
+.footer-logo { gap:9px; }
+.footer-logo .frame-mark { width:29px; height:29px; }
+.footer-logo .frame-identity-name { font-size:23px; }
+.footer-logo .frame-identity-type { display:block; }
+.footer-logo .frame-identity-name { line-height:1; }
+
+/* A quiet editorial cursor: the project cards invite a closer look. */
+.frame-cursor {
+  position:fixed;
+  z-index:10001;
+  top:0;
+  left:0;
+  width:54px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(217,191,160,.8);
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.55);
+  mix-blend-mode:difference;
+  transition:opacity .2s,transform .28s cubic-bezier(.2,.7,.2,1),background .28s,border-color .28s;
+}
+.frame-cursor.is-visible { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.frame-cursor.is-active { width:76px; height:76px; border-color:var(--paper); background:rgba(241,232,217,.12); }
+.frame-cursor-dot { width:5px; height:5px; border-radius:50%; background:var(--paper); }
+.frame-cursor-label {
+  position:absolute;
+  top:calc(100% + 8px);
+  color:var(--paper);
+  font:7px var(--mono);
+  letter-spacing:.16em;
+  white-space:nowrap;
+}
+
+/* Project cards get a camera-gate hover, while keeping the photography dominant. */
+.project-image-wrap { isolation:isolate; }
+.project-image-wrap::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:12px;
+  border:1px solid rgba(241,232,217,0);
+  pointer-events:none;
+  transition:inset .55s cubic-bezier(.2,.7,.2,1),border-color .45s;
+}
+.project-card:hover .project-image-wrap::before,
+.project-card:focus-visible .project-image-wrap::before {
+  inset:18px;
+  border-color:rgba(241,232,217,.55);
+}
+.project-card .film-timecode { transition:opacity .35s,transform .45s; }
+.project-card:hover .film-timecode { opacity:1; transform:translateY(-3px); }
+.project-card .project-meta h3 { transition:color .3s,transform .4s; }
+.project-card:hover .project-meta h3 { color:var(--burgundy); transform:translateX(4px); }
+.project-card .project-arrow { transition:transform .4s,color .3s; }
+.project-card:hover .project-arrow { transform:translate(4px,-4px); color:var(--burgundy); }
+
+/* Small tactile responses on the main calls to action. */
+.header-contact,.text-link,.contact-bottom a,.hero-discover,.film-intro-scroll {
+  transition:color .3s,transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.header-contact:hover,.text-link:hover,.contact-bottom a:hover,.hero-discover:hover,.film-intro-scroll:hover {
+  transform:translateY(-2px);
+}
+a:focus-visible,button:focus-visible { outline:1px solid var(--champagne); outline-offset:5px; }
+@media(pointer:coarse),(prefers-reduced-motion:reduce) {
+  .frame-cursor { display:none; }
+  .frame-mark-corners,.frame-mark-core,.frame-mark-eye,.frame-identity-name { transition:none; }
+}
+@media(max-width:760px) {
+  .wordmark .frame-mark { width:32px; height:32px; }
+  .wordmark .frame-identity-name { font-size:21px; }
+  .wordmark .frame-identity-sub { font-size:6px; }
+}
