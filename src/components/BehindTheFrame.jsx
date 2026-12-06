@@ -1,36 +1,44 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export default function BehindTheFrame({ stills }) {
   const rail = useRef(null);
   const paused = useRef(false);
-  const move = (direction) => rail.current?.scrollBy({ left: direction * 380, behavior: 'smooth' });
+  const [active, setActive] = useState(0);
+
+  const goTo = (next) => {
+    if (!stills.length) return;
+    const index = (next + stills.length) % stills.length;
+    setActive(index);
+    const node = rail.current;
+    const slide = node?.children[index];
+    if (node && slide) node.scrollTo({ left: slide.offsetLeft - node.offsetLeft, behavior: 'smooth' });
+  };
 
   useEffect(() => {
-    const node = rail.current;
-    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (stills.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
-      if (paused.current || !node) return;
-      const midpoint = node.scrollWidth / 2;
-      if (node.scrollLeft >= midpoint) node.scrollTo({ left: 0, behavior: 'instant' });
-      else node.scrollBy({ left: 0.65, behavior: 'instant' });
-    }, 16);
+      if (!paused.current) goTo(active + 1);
+    }, 4600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [active, stills.length]);
 
   return (
     <section className="bts-section section-pad">
       <div className="section-topline reveal"><span className="eyebrow">04 / BEHIND THE FRAME</span><span className="mono">THE CONTACT SHEET</span></div>
-      <div className="bts-heading reveal"><h2 className="section-title">The in-between<br /><em>is everything.</em></h2><div className="rail-controls"><button onClick={() => move(-1)} aria-label="Scroll gallery left"><ArrowLeft /></button><button onClick={() => move(1)} aria-label="Scroll gallery right"><ArrowRight /></button></div></div>
-      <div className="still-rail film-rail" ref={rail} tabIndex="0" aria-label="Behind the scenes film strip" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onFocus={() => { paused.current = true; }} onBlur={() => { paused.current = false; }}>
-        {[...stills, ...stills].map((still, index) => (
-          <figure className="still-card film-still" key={`${still.label}-${index}`}>
-            <div className="still-image"><img src={still.image} alt={still.alt} loading="lazy" /><span className="still-timecode">FRAME 0{(index % stills.length) + 1} · 24 FPS</span></div>
-            <figcaption><span className="mono">0{(index % stills.length) + 1}</span><span>{still.label}</span></figcaption>
+      <div className="bts-heading reveal"><h2 className="section-title">The in-between<br /><em>is everything.</em></h2><div className="rail-controls"><button onClick={() => goTo(active - 1)} aria-label="Previous film frame"><ArrowLeft /></button><button onClick={() => goTo(active + 1)} aria-label="Next film frame"><ArrowRight /></button></div></div>
+      <div className="still-rail film-rail film-carousel" ref={rail} tabIndex="0" aria-label="Behind the scenes film carousel" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onFocus={() => { paused.current = true; }} onBlur={() => { paused.current = false; }}>
+        {stills.map((still, index) => (
+          <figure className={`still-card film-still ${active === index ? 'is-active' : ''}`} key={still.label}>
+            <div className="still-image"><img src={still.image} alt={still.alt} loading="lazy" /><span className="still-timecode">FRAME 0{index + 1} · 24 FPS</span></div>
+            <figcaption><span className="mono">0{index + 1}</span><span>{still.label}</span></figcaption>
           </figure>
         ))}
       </div>
-      <p className="rail-hint mono">A ROLLING CONTACT SHEET <span>—</span> HOVER TO PAUSE · USE ARROWS TO EXPLORE</p>
+      <div className="carousel-progress" role="group" aria-label="Choose a film frame">
+        {stills.map((still, index) => <button key={still.label} className={active === index ? 'active' : ''} onClick={() => goTo(index)} aria-label={`Show frame ${index + 1}`} aria-current={active === index ? 'true' : undefined}><span /></button>)}
+      </div>
+      <p className="rail-hint mono">FRAME BY FRAME <span>—</span> AUTO-ADVANCE · PAUSE ON HOVER · EXPLORE WITH ARROWS</p>
     </section>
   );
 }
