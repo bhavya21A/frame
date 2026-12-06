@@ -12,24 +12,26 @@ import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function OpeningSequence({ onEnter }) {
+function OpeningSequence() {
   return (
-    <div className="opening-sequence" role="dialog" aria-modal="true" aria-label="Welcome to FRAME">
-      <div className="opening-grain" />
-      <div className="opening-topline"><span>FRAME PICTURES</span><span>AN INDEPENDENT FILM STUDIO</span></div>
-      <div className="reel-stage">
-        <div className="reel-orbit orbit-one" /><div className="reel-orbit orbit-two" />
-        <div className="reel-disc">
-          <div className="reel-holes">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
-          <div className="reel-inner"><span className="reel-wordmark">F<span>.</span></span><span className="reel-caption">A STORY IN EVERY FRAME</span></div>
-          <div className="reel-hub"><Disc3 size={22} /></div>
+    <section className="opening-sequence film-intro" aria-label="FRAME studio introduction">
+      <video className="film-intro-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/9810801/free-video-9810801.jpg?auto=compress&cs=tinysrgb&w=1920">
+        <source src="https://www.pexels.com/download/video/9810801/" type="video/mp4" />
+      </video>
+      <div className="film-intro-wash" />
+      <div className="film-intro-grain" />
+      <div className="film-intro-top mono"><span>FRAME PICTURES</span><span>AN INDEPENDENT CREATIVE STUDIO</span><span>35MM / 24 FPS</span></div>
+      <div className="film-intro-center">
+        <p className="film-intro-kicker mono"><i /> THE ART OF MAKING BELIEVE</p>
+        <h1>MAKE<br /><em>something</em><br />MATTER<span className="film-period">.</span></h1>
+        <div className="film-intro-bottom">
+          <span className="film-intro-index mono">A FILM. A FEELING. A FRAME.</span>
+          <a href="#top" className="film-intro-scroll"><span>SCROLL TO ENTER</span><ArrowDown size={17} /></a>
         </div>
-        <span className="reel-crosshair crosshair-a">+</span><span className="reel-crosshair crosshair-b">+</span>
       </div>
-      <div className="opening-copy"><p className="mono">THE PROJECTOR IS WARMING UP</p><h1>Every frame<br /><em>has a feeling.</em></h1><button onClick={onEnter} className="opening-enter">ENTER THE PICTURE <ArrowUpRight size={17} /></button></div>
-      <div className="opening-footer"><span>35MM · 24 FPS</span><span>EST. 2021 — INDIA</span><span>01 / 01</span></div>
-      <button className="opening-skip" onClick={onEnter}>SKIP INTRO <span>↗</span></button>
-    </div>
+      <div className="film-intro-side mono">IMAGINATION / IN MOTION / INDIA</div>
+      <div className="film-intro-credit mono">FOOTAGE: RON LACH / PEXELS</div>
+    </section>
   );
 }
 
@@ -74,7 +76,6 @@ function ManifestoStrip() {
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
-  const [introVisible, setIntroVisible] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -93,9 +94,8 @@ export default function App() {
   }, []);
 
   return (
-    <>
-      {introVisible && <OpeningSequence onEnter={() => setIntroVisible(false)} />}
-      <div className={introVisible ? 'site-shell site-shell-waiting' : 'site-shell'}>
+    <>      <OpeningSequence />
+      <div className="site-shell">
       <Header />
       <main>
         <Hero />
