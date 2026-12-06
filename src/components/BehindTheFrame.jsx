@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, MoveUpRight } from 'lucide-react';
 
 export default function BehindTheFrame({ stills }) {
