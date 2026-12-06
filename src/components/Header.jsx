@@ -5,6 +5,8 @@ const links = [
   ['Work', '#work'],
   ['Studio', '#studio'],
   ['Services', '#services'],
+  ['Process', '#process'],
+  ['Notes', '#notes'],
   ['Contact', '#contact']
 ];
 
