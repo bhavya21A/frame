@@ -12,30 +12,6 @@ import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function WelcomeScreen({ onEnter }) {
-  return (
-    <div className="opening-sequence welcome-screen" role="dialog" aria-modal="true" aria-label="Welcome to FRAME">
-      <div className="opening-grain" />
-      <div className="opening-topline"><span>FRAME PICTURES</span><span>AN INDEPENDENT CREATIVE STUDIO</span><span>VOL. 001 / INDIA</span></div>
-      <div className="reel-stage">
-        <div className="reel-orbit orbit-one" /><div className="reel-orbit orbit-two" />
-        <div className="reel-disc"><div className="reel-holes">{Array.from({length:8},(_,i)=><i key={i} />)}</div>
-          <div className="reel-inner"><span className="reel-wordmark">F<span>.</span></span><span className="reel-caption">A FRAME OF MIND</span></div>
-          <div className="reel-hub">✳</div>
-        </div>
-        <span className="reel-crosshair crosshair-a">＋</span><span className="reel-crosshair crosshair-b">✳</span>
-      </div>
-      <div className="opening-copy">
-        <span className="mono">YOU ARE ENTERING FRAME PICTURES</span>
-        <h1>Stories begin<br />with <em>imagination.</em></h1>
-        <button className="opening-enter" onClick={onEnter}>ENTER THE FRAME <ArrowDown size={16} /></button>
-      </div>
-      <div className="opening-skip">AN EXPERIENCE IN MOTION <span>↗</span></div>
-      <div className="opening-footer"><span>CREATIVITY IN EVERY FRAME</span><span>EST. 2021 — INDIA</span></div>
-    </div>
-  );
-}
-
 function OpeningSequence() {
   return (
     <section className="opening-sequence film-intro" aria-label="FRAME studio introduction">
@@ -46,34 +22,15 @@ function OpeningSequence() {
       <div className="film-intro-grain" />
       <div className="film-intro-top mono"><span>FRAME PICTURES</span><span>AN INDEPENDENT CREATIVE STUDIO</span><span>35MM / 24 FPS</span></div>
       <div className="film-intro-center">
-        <p className="film-intro-kicker mono"><i /> THE ART OF MAKING BELIEVE</p>
-        <h1>MAKE<br /><em>something</em><br />MATTER<span className="film-period">.</span></h1>
+        <p className="film-intro-kicker mono"><i /> INDEPENDENT CREATIVE STUDIO — INDIA</p>
+        <h1 aria-label="Make it move"><span className="film-intro-line">MAKE</span><span className="film-intro-line film-intro-line-offset">IT</span><span className="film-intro-line film-intro-line-last"><em>MOVE</em><b>.</b></span></h1>
         <div className="film-intro-bottom">
-          <span className="film-intro-index mono">A FILM. A FEELING. A FRAME.</span>
-          <a href="#top" className="film-intro-scroll"><span>SCROLL TO ENTER</span><ArrowDown size={17} /></a>
+          <span className="film-intro-index mono">STRATEGY / STORY / SCREEN</span>
+          <a href="#work" className="film-intro-scroll"><span>EXPLORE THE WORK</span><ArrowDown size={17} /></a>
         </div>
       </div>
-      <div className="film-intro-side mono">IMAGINATION / IN MOTION / INDIA</div>
-      <div className="film-intro-credit mono">FOOTAGE: RON LACH / PEXELS</div>
-    </section>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="hero" id="top">
-      <div className="hero-image"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=2200&q=92" alt="Cinematic film set with a camera facing a dramatic landscape" /></div>
-      <div className="hero-shade" /><div className="hero-frame-mark mono">REC <i /> 00:01:24:08</div><div className="hero-floating-note">A GOOD STORY<br /><em>STAYS IN THE LIGHT.</em></div>
-      <div className="hero-content">
-        <div className="hero-overline"><span className="eyebrow">INDEPENDENT FILM STUDIO</span><span className="mono">EST. 2021 — INDIA</span></div>
-        <h1>Stories don't<br />just happen.<br /><em>They're made.</em></h1>
-        <div className="hero-bottom">
-          <p>We make films and moving images<br />that stay with you long after the screen fades.</p>
-          <a href="#work" className="hero-discover"><span>DISCOVER OUR WORK</span><span className="discover-icon"><ArrowDown size={17} /></span></a>
-        </div>
-      </div>
-      <div className="hero-side-note mono">INDEPENDENT BY NATURE. INTENTIONAL BY DESIGN.</div>
-      <div className="hero-index mono">01 — 05</div>
+      <div className="film-intro-side mono">IDEAS IN MOTION / EST. 2021</div>
+      <div className="film-intro-credit mono">FRAME PICTURES — A CREATIVE PRODUCTION STUDIO</div>
     </section>
   );
 }
@@ -100,42 +57,15 @@ function ManifestoStrip() {
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
-  const [welcomeOpen, setWelcomeOpen] = useState(true);
-
-  useEffect(() => {
-    document.body.style.overflow = welcomeOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [welcomeOpen]);
-
-  const enterExperience = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setWelcomeOpen(false);
-      return;
-    }
-    gsap.to('.welcome-screen', {
-      yPercent: -105,
-      duration: 1.35,
-      ease: 'power4.inOut',
-      onComplete: () => {
-        setWelcomeOpen(false);
-        document.body.style.overflow = '';
-        window.scrollTo(0, 0);
-      }
-    });
-  };
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      gsap.from('.hero-content h1', { y: 70, opacity: 0, duration: 1.25, ease: 'power4.out', delay: 0.2 });
-      gsap.from('.hero-overline, .hero-bottom, .hero-side-note', { opacity: 0, y: 18, duration: 0.8, stagger: 0.14, delay: 0.65, ease: 'power2.out' });
       gsap.utils.toArray('.reveal:not(.project-card)').forEach((element) => {
         gsap.fromTo(element, { y: 34, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 88%', once: true }
         });
       });
-      gsap.to('.hero-image img', { yPercent: 13, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.fromTo('.project-card', { y: 90, opacity: 0, clipPath: 'inset(12% 0 12% 0)' }, {
         y: 0, opacity: 1, clipPath: 'inset(0% 0 0% 0)', duration: 1.15, stagger: .2, ease: 'power4.out',
         scrollTrigger: { trigger: '.project-grid', start: 'top 78%', once: true }
@@ -146,7 +76,10 @@ export default function App() {
       gsap.from('.studio-symbol', { rotate: -22, scale: .65, opacity: 0, duration: 1.1, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.studio-grid', start: 'top 78%', once: true } });
       gsap.from('.service-item', { x: 55, opacity: 0, duration: .8, stagger: .13, ease: 'power3.out', scrollTrigger: { trigger: '.service-list', start: 'top 82%', once: true } });
       gsap.from('.contact-title', { y: 90, opacity: 0, rotate: 2, duration: 1.15, ease: 'power4.out', scrollTrigger: { trigger: '.contact-main', start: 'top 75%', once: true } });
-      gsap.to('.film-intro-video', { yPercent: 18, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.film-intro', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.from('.film-intro-line', { yPercent: 125, rotate: 3, opacity: 0, duration: 1.15, stagger: .13, ease: 'power4.out', delay: .28 });
+      gsap.from('.film-intro-kicker, .film-intro-bottom, .film-intro-side, .film-intro-credit', { opacity: 0, y: 18, duration: .8, stagger: .12, delay: .55, ease: 'power2.out' });
+      gsap.to('.film-intro-video', { yPercent: 12, scale: 1.13, ease: 'none', scrollTrigger: { trigger: '.film-intro', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('.film-intro-center', { yPercent: -18, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.film-intro', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.utils.toArray('.section-topline').forEach((line) => {
         gsap.fromTo(line, { opacity: .25, x: -24 }, { opacity: 1, x: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: line, start: 'top 92%', once: true } });
       });
@@ -156,12 +89,10 @@ export default function App() {
 
   return (
     <>
-      {welcomeOpen && <WelcomeScreen onEnter={enterExperience} />}
       <OpeningSequence />
       <div className="site-shell">
       <Header />
       <main>
-        <Hero />
         <ProjectGallery projects={projects} onSelect={setSelectedProject} />
         <Studio />
         <ManifestoStrip />
