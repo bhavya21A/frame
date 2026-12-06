@@ -9,9 +9,9 @@ const stages = [
 ];
 
 const notes = [
-  { number: '01', category: 'ON STORY', title: 'A good image is not always a good story.', excerpt: 'A frame can be beautiful and still say nothing. Start with what the audience should feel.', image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=85', alt: 'Cinema seats facing a large screen', tag: 'POINT OF VIEW' },
-  { number: '02', category: 'ON PROCESS', title: 'Leave a little room for the unexpected.', excerpt: 'The plan gives a production direction. Curiosity gives it a pulse.', image: 'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85', alt: 'Camera equipment prepared for a shoot', tag: 'IN THE MAKING' },
-  { number: '03', category: 'ON PLACE', title: 'Sometimes the location writes the scene.', excerpt: 'Light, texture, weather and silence can tell you what a script cannot.', image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85', alt: 'Golden early morning light over a landscape', tag: 'FIELD NOTES' }
+  { number: '01', category: 'ON STORY', title: 'A good image is not always a good story.', excerpt: 'A frame can be beautiful and still say nothing. Start with what the audience should feel.', image: 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=90', alt: 'Cinema seats facing a large screen', tag: 'POINT OF VIEW' },
+  { number: '02', category: 'ON PROCESS', title: 'Leave a little room for the unexpected.', excerpt: 'The plan gives a production direction. Curiosity gives it a pulse.', image: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=90', alt: 'Camera equipment prepared for a shoot', tag: 'IN THE MAKING' },
+  { number: '03', category: 'ON PLACE', title: 'Sometimes the location writes the scene.', excerpt: 'Light, texture, weather and silence can tell you what a script cannot.', image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=90', alt: 'Golden early morning light over a landscape', tag: 'FIELD NOTES' }
 ];
 
 export function ProcessSection() {
@@ -57,7 +57,7 @@ export function NotesSection() {
       <div className="notes-grid">
         {notes.map((note) => (
           <article className="note-card reveal" key={note.number}>
-            <div className="note-image"><img src={note.image} alt={note.alt} loading="lazy" /><span className="note-image-tag mono">{note.tag}</span><span className="note-index">{note.number}</span></div>
+            <div className="note-image"><img src={note.image} alt={note.alt} loading="eager" decoding="async" /><span className="note-image-tag mono">{note.tag}</span><span className="note-index">{note.number}</span></div>
             <div className="note-meta"><span className="eyebrow">{note.category}</span><span className="mono">FRAME / FIELD JOURNAL</span></div>
             <h3>{note.title}</h3><p>{note.excerpt}</p>
             <span className="note-read mono">A NOTE TO KEEP <ArrowUpRight size={14} /></span>
