@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Disc3, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Disc3 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/Header.jsx';
@@ -73,7 +73,13 @@ function ManifestoStrip() {
 }
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState(null);\n  const [introVisible, setIntroVisible] = useState(true);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setIntroVisible(false), 5200);\n    return () => window.clearTimeout(timer);\n  }, []);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [introVisible, setIntroVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroVisible(false), 5200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
