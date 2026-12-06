@@ -8,6 +8,7 @@ import ProjectModal from './components/ProjectModal.jsx';
 import Services from './components/Services.jsx';
 import BehindTheFrame from './components/BehindTheFrame.jsx';
 import Contact from './components/Contact.jsx';
+import { ProcessSection, NotesSection } from './components/ProcessAndNotes.jsx';
 import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -75,6 +76,8 @@ export default function App() {
       });
       gsap.from('.studio-symbol', { rotate: -22, scale: .65, opacity: 0, duration: 1.1, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.studio-grid', start: 'top 78%', once: true } });
       gsap.from('.service-item', { x: 55, opacity: 0, duration: .8, stagger: .13, ease: 'power3.out', scrollTrigger: { trigger: '.service-list', start: 'top 82%', once: true } });
+      gsap.from('.process-step', { x: -28, opacity: 0, duration: .7, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.process-workspace', start: 'top 78%', once: true } });
+      gsap.from('.note-card', { y: 55, opacity: 0, duration: .9, stagger: .16, ease: 'power3.out', scrollTrigger: { trigger: '.notes-grid', start: 'top 82%', once: true } });
       gsap.from('.contact-title', { y: 90, opacity: 0, rotate: 2, duration: 1.15, ease: 'power4.out', scrollTrigger: { trigger: '.contact-main', start: 'top 75%', once: true } });
       gsap.from('.film-intro-line', { yPercent: 125, rotate: 3, opacity: 0, duration: 1.15, stagger: .13, ease: 'power4.out', delay: .28 });
       gsap.from('.film-intro-kicker, .film-intro-bottom, .film-intro-side, .film-intro-credit', { opacity: 0, y: 18, duration: .8, stagger: .12, delay: .55, ease: 'power2.out' });
@@ -97,7 +100,9 @@ export default function App() {
         <Studio />
         <ManifestoStrip />
         <Services services={services} />
+        <ProcessSection />
         <BehindTheFrame stills={stills} />
+        <NotesSection />
       </main>
       <Contact />
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
