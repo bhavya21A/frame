@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
