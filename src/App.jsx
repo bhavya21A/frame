@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 function OpeningSequence() {
   return (
     <section className="opening-sequence film-intro" aria-label="FRAME studio introduction">
-      <video className="film-intro-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/9810801/free-video-9810801.jpg?auto=compress&cs=tinysrgb&w=1920">
+      <video className="film-intro-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1920&q=85">
         <source src="https://www.pexels.com/download/video/9810801/" type="video/mp4" />
       </video>
       <div className="film-intro-wash" />
