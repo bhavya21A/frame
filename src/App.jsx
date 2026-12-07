@@ -12,6 +12,7 @@ import { ProcessSection, NotesSection } from './components/ProcessAndNotes.jsx';
 import ProductionCredits from './components/ProductionCredits.jsx';
 import FramePreloader from './components/FramePreloader.jsx';
 import FrameCursor from './components/FrameCursor.jsx';
+import ZoetropeSection from './components/ZoetropeSection.jsx';
 import { projects, services, stills } from './data/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -104,6 +105,7 @@ export default function App() {
         <ProjectGallery projects={projects} onSelect={setSelectedProject} />
         <Studio />
         <ManifestoStrip />
+        <ZoetropeSection />
         <Services services={services} />
         <ProcessSection />
         <BehindTheFrame stills={stills} />
