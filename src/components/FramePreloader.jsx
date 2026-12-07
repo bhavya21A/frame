@@ -24,28 +24,48 @@ export default function FramePreloader() {
         }
       });
 
-      // One numeral element is reused for the entire 3 → 2 → 1 sequence.
-      // This makes overlapping or simultaneously visible digits impossible.
-      ['3', '2', '1'].forEach((number, index) => {
-        const start = index * .82;
-        timeline.call(() => {
-          if (numberNode) numberNode.textContent = number;
-        }, [], start);
-        timeline.fromTo(numberNode,
+      // Run the countdown as one strictly sequential timeline: 3, then 2, then 1.
+      if (numberNode) numberNode.textContent = '3';
+      timeline
+        .fromTo(numberNode,
           { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
-          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', overwrite: true, immediateRender: false },
-          start
-        );
-        timeline.to(numberNode,
-          { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in', overwrite: true },
-          start + .6
-        );
-        timeline.fromTo('.leader-sweep',
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+        )
+        .to(numberNode,
+          { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
+          '+=.36'
+        )
+        .fromTo('.leader-sweep',
           { rotation: 0 },
           { rotation: 360, duration: .8, ease: 'none' },
-          start
+          0
+        )
+        .call(() => { if (numberNode) numberNode.textContent = '2'; })
+        .fromTo(numberNode,
+          { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+        )
+        .to(numberNode,
+          { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
+          '+=.36'
+        )
+        .fromTo('.leader-sweep',
+          { rotation: 0 },
+          { rotation: 360, duration: .8, ease: 'none' }
+        )
+        .call(() => { if (numberNode) numberNode.textContent = '1'; })
+        .fromTo(numberNode,
+          { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+        )
+        .to(numberNode,
+          { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
+          '+=.36'
+        )
+        .fromTo('.leader-sweep',
+          { rotation: 0 },
+          { rotation: 360, duration: .8, ease: 'none' }
         );
-      });
 
       timeline
         .fromTo('.leader-brand',
