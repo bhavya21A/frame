@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 
 export default function FramePreloader() {
   const overlay = useRef(null);
+  const numeral = useRef(null);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -13,6 +14,7 @@ export default function FramePreloader() {
 
     document.body.classList.add('is-preloading');
     const scope = overlay.current;
+    const numberNode = numeral.current;
     const ctx = gsap.context(() => {
       gsap.set('.leader-number, .leader-brand, .leader-caption', { autoAlpha: 0 });
       const timeline = gsap.timeline({
@@ -22,22 +24,27 @@ export default function FramePreloader() {
         }
       });
 
+      // One numeral element is reused for the entire 3 → 2 → 1 sequence.
+      // This makes overlapping or simultaneously visible digits impossible.
       ['3', '2', '1'].forEach((number, index) => {
-        timeline
-          .fromTo('.leader-number-' + number,
-            { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
-            { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out' },
-            index * .82
-          )
-          .to('.leader-number-' + number,
-            { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
-            index * .82 + .6
-          )
-          .fromTo('.leader-sweep',
-            { rotation: 0 },
-            { rotation: 360, duration: .8, ease: 'none' },
-            index * .82
-          );
+        const start = index * .82;
+        timeline.call(() => {
+          if (numberNode) numberNode.textContent = number;
+        }, [], start);
+        timeline.fromTo(numberNode,
+          { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', overwrite: true, immediateRender: false },
+          start
+        );
+        timeline.to(numberNode,
+          { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in', overwrite: true },
+          start + .6
+        );
+        timeline.fromTo('.leader-sweep',
+          { rotation: 0 },
+          { rotation: 360, duration: .8, ease: 'none' },
+          start
+        );
       });
 
       timeline
@@ -77,9 +84,7 @@ export default function FramePreloader() {
           <span className="leader-ring leader-ring-outer" />
           <span className="leader-ring leader-ring-inner" />
           <span className="leader-sweep" />
-          <span className="leader-number leader-number-3">3</span>
-          <span className="leader-number leader-number-2">2</span>
-          <span className="leader-number leader-number-1">1</span>
+          <span className="leader-number" ref={numeral}>3</span>
           <span className="leader-centre-dot" />
         </div>
         <div className="leader-brand">FRAME<span>.</span></div>
