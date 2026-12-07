@@ -9,7 +9,7 @@ const frames = [
 export default function ZoetropeSection() {
  const [active,setActive] = useState(0);
  const [playing,setPlaying] = useState(true);
- useEffect(() => { if(!playing) return; const timer=window.setInterval(()=>setActive(v=>(v+1)%frames.length),125); return ()=>window.clearInterval(timer); },[playing]);
+ useEffect(() => { if(!playing) return; const timer=window.setInterval(()=>setActive(v=>(v+1)%frames.length),1000/24); return ()=>window.clearInterval(timer); },[playing]);
  return <section className="zoetrope-section" id="motion-study">
   <div className="zoetrope-topline mono"><span>04 / MOTION STUDY</span><span>AN EXPERIMENT IN PERSISTENCE OF VISION</span></div>
   <div className="zoetrope-layout">
