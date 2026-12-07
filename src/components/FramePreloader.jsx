@@ -24,47 +24,52 @@ export default function FramePreloader() {
         }
       });
 
-      // Run the countdown as one strictly sequential timeline: 3, then 2, then 1.
+      // Keep each numeral on a fixed, non-overlapping 0.82s beat.
       if (numberNode) numberNode.textContent = '3';
       timeline
         .fromTo(numberNode,
           { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
-          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false },
+          0
         )
         .to(numberNode,
           { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
-          '+=.36'
+          .6
         )
         .fromTo('.leader-sweep',
           { rotation: 0 },
           { rotation: 360, duration: .8, ease: 'none' },
           0
         )
-        .call(() => { if (numberNode) numberNode.textContent = '2'; })
+        .call(() => { if (numberNode) numberNode.textContent = '2'; }, [], .82)
         .fromTo(numberNode,
           { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
-          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false },
+          .82
         )
         .to(numberNode,
           { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
-          '+=.36'
+          1.42
         )
         .fromTo('.leader-sweep',
           { rotation: 0 },
-          { rotation: 360, duration: .8, ease: 'none' }
+          { rotation: 360, duration: .8, ease: 'none' },
+          .82
         )
-        .call(() => { if (numberNode) numberNode.textContent = '1'; })
+        .call(() => { if (numberNode) numberNode.textContent = '1'; }, [], 1.64)
         .fromTo(numberNode,
           { autoAlpha: 0, scale: .72, rotate: -8, filter: 'blur(8px)' },
-          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false }
+          { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out', immediateRender: false },
+          1.64
         )
         .to(numberNode,
           { autoAlpha: 0, scale: 1.16, filter: 'blur(5px)', duration: .2, ease: 'power2.in' },
-          '+=.36'
+          2.24
         )
         .fromTo('.leader-sweep',
           { rotation: 0 },
-          { rotation: 360, duration: .8, ease: 'none' }
+          { rotation: 360, duration: .8, ease: 'none' },
+          1.64
         );
 
       timeline
